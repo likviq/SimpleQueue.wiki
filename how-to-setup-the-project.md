@@ -1,12 +1,12 @@
-1) Завантажити mysql workbench за допомогою туторіалу:
+1) Download mysql workbench with the help of the tutorial:
 https://dev.mysql.com/doc/workbench/en/wb-installing-windows.html#wb-windows-mi
 
-2) Створіть нового користувача у workbench та видайте йому потрібні права(вкладка Administrative roles) - 
+2) Create a new user in the workbench and give him the necessary rights (Administrative roles tab) - 
 https://dev.mysql.com/doc/workbench/en/wb-mysql-connections-navigator-management-users-and-privileges.html
 
 ![image](https://user-images.githubusercontent.com/80317021/168636413-86ca1cf8-72d2-4046-82d7-27e47beef2bb.png)
 
-3) Створити secret.json:
+3) Create secret.json:
 ```json
 {
   "ConnectionStrings": {
@@ -34,15 +34,18 @@ https://dev.mysql.com/doc/workbench/en/wb-mysql-connections-navigator-management
     "blobContainerName": "image-container"
   }
 }
+```
+4) There are two options:
+- Option 1: if there is a non-empty folder with migrations, then:
+Open Package Manager (View - Other Windows - Package Manager Console)
+In the Default Project, select SimpleQueue.Data
+Write Update-database and apply.
+- Option 2 (the best option, but it is better not to do so):
+Delete the folder with migrations and create them manually (the operations are the same as in the first option, but before update-database you need to create a migration using Add-migrations <Your name>.
 
-4) Є два варіанти:
-- Варіант 1: якщо є непорожня папка з міграціями, то:
-Відкрити Package Manager (View - Other Windows - Package Manager Console)
-В Default Project обрати SimpleQueue.Data
-Написати Update-database та застосувати.
-- Варіант 2(найкращий варіант, але так краще не робити):
-Видалити папку з міграціями, та створити їх вручну(операції ті ж самі, що й у першому варіанті, але перед update-database потрібно ще створити міграцію за допомогою Add-migrations <Ваша назва>.
+You can view the database through the workbench or mysql console.
+You can access the storage with images in the Azure Storage Explorer application.
 
-Переглядати базу даних можна через workbench, або консоль mysql.
-Отримати доступ до сховища з картинками можна переглянути в застосунку Azure Storage Explorer.
+If you are interested in, you can create a database schema:
 
+![database2 0](https://user-images.githubusercontent.com/80317021/224407309-6e26cce1-a821-4564-8a35-60cd375fc061.png)
